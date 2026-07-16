@@ -1,0 +1,9 @@
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+# Single-page app: serve index.html for any path so client-side navigation works.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
