@@ -693,9 +693,6 @@ ctx.scale(scale, scale);
         <span style={{ fontFamily: "'Fira Mono',monospace", fontSize: 9, color: '#333', marginLeft: 8 }}>
           Pinboard type: {PINBOARD_TYPE_LABELS[pinboard.type]}
         </span>
-        <span style={{ fontFamily: "'Fira Mono',monospace", fontSize: 9, color: '#7c4a00', background: '#fff3cd', border: '1px solid #f5c400', padding: '4px 8px', lineHeight: 1.5, marginLeft: 12, whiteSpace: 'nowrap' }}>
-          ⚠ If the page crashes, try another browser. Firefox and Brave may cause issues due to its restrictions.
-        </span>
         <div style={{ flex: 1 }} />
         <button onClick={() => { play(playSmallClick); handleDownload(); }} aria-label="Download" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, width: 121, height: 40 }}>
           <img src={btnDownload} alt="Download" style={{ width: '100%', height: '100%', maxWidth: 'none', maxHeight: 'none' }} />
@@ -742,7 +739,7 @@ ctx.scale(scale, scale);
             {/* Image recommendation */}
             <p style={{ fontFamily: "'Fira Mono',monospace", fontSize: 7, color: '#7c4a00', lineHeight: 1.5, margin: '6px 0 0 0', display: 'flex', alignItems: 'flex-start', gap: 4, background: '#fff3cd', border: '1px solid #f5c400', padding: '5px 6px' }}>
               <span style={{ fontSize: 10, flexShrink: 0 }}>🖼</span>
-              Use small or lightweight images. Large images may slow down or break the app.
+              Use small or lightweight images. Large images may cause the app to not work correctly, slow down, or break.
             </p>
             {/* Render-without-texture toggle — controls how this pinboard's preview looks in the Timer */}
             <div onClick={() => update({ ...pinboard, renderWithoutTexture: !pinboard.renderWithoutTexture })}
