@@ -31,7 +31,8 @@ import moodHappyIcon  from '../../../assets/timer/mood_happy.png';
 import moodBadIcon    from '../../../assets/timer/mood_bad.png';
 import moodNeutralIcon from '../../../assets/timer/mood_neutral.png';
 import moodBoredIcon  from '../../../assets/timer/mood_bored.png';
-import hourglassGif   from '../../../assets/timer/hourglass.gif';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
+import hourglassLottie from '../../../assets/timer/hourglass.lottie?url';
 import checklistWindow from '../../../assets/timer/checklist_window.png';
 import heartIcon      from '../../../assets/mainview/heart_icon.png';
 import moodHeartIcon  from '../../../assets/mainview/icon_mood_heart.png';
@@ -853,12 +854,11 @@ Sent from FOCUS TIME.`;
         </div>
 
         {/* ── Timer readout ── */}
-        {/* Animated hourglass GIF (transparent — no white plate), so the timer visibly
-            "runs". The GIF animates natively; square 150×150 native aspect. */}
-        <img src={hourglassGif} alt="" style={{
-          position: 'absolute', top: px(108), left: px(1131), width: px(150), height: px(150),
-          maxWidth: 'none', maxHeight: 'none',
-        }} />
+        {/* Animated hourglass — a vector Lottie animation (crisp at any size, transparent),
+            so the timer visibly "runs" without the GIF's pixelation. Square 150×150. */}
+        <div style={{ position: 'absolute', top: px(108), left: px(1131), width: px(150), height: px(150), pointerEvents: 'none' }}>
+          <DotLottieReact src={hourglassLottie} loop autoplay style={{ width: '100%', height: '100%' }} />
+        </div>
         <div style={{ position: 'absolute', top: px(163), left: px(1036), width: px(94), fontFamily: "'Fira Mono',monospace", fontSize: px(19), color: ink, fontVariantNumeric: 'tabular-nums', letterSpacing: px(1) }}>
           {fmt(displaySeconds)}
         </div>
