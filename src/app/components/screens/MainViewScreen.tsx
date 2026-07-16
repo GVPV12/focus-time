@@ -629,7 +629,30 @@ export function MusicPlayer({ scale, bgMuted, playFx, top = 813, left = 1164, pl
       <button aria-label="Previous track" onClick={() => { playFx(playSmallClick); setTrack(t => (t - 1 + TRACKS.length) % TRACKS.length); }}
         style={hit({ top: 50, left: 90, width: 38, height: 31 })} />
       <button aria-label={playing ? 'Pause' : 'Play'} onClick={() => { playFx(playSmallClick); setPlaying(p => !p); }}
-        style={hit({ top: 44, left: 132, width: 41, height: 42 })} />
+        style={hit({ top: 44, left: 132, width: 41, height: 42 })}>
+        {/* Live play/pause glyph — the Figma component swaps the play triangle for a pause
+            bar when the track is playing. Painted as a flat orange disc (matching the baked
+            button's #ffa500 interior) over the static triangle, so only the interior repaints
+            and the baked black rim is preserved in both states. */}
+        <span style={{
+          position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)',
+          width: 30 * scale, height: 30 * scale, borderRadius: '50%', background: '#ffa500',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 * scale, pointerEvents: 'none',
+        }}>
+          {playing ? (
+            <>
+              <span style={{ width: 5 * scale, height: 15 * scale, background: '#1c1c1c', borderRadius: 1 * scale }} />
+              <span style={{ width: 5 * scale, height: 15 * scale, background: '#1c1c1c', borderRadius: 1 * scale }} />
+            </>
+          ) : (
+            <span style={{
+              width: 0, height: 0, marginLeft: 2 * scale,
+              borderStyle: 'solid', borderWidth: `${8 * scale}px 0 ${8 * scale}px ${13 * scale}px`,
+              borderColor: 'transparent transparent transparent #1c1c1c',
+            }} />
+          )}
+        </span>
+      </button>
       <button aria-label="Next track" onClick={() => { playFx(playSmallClick); setTrack(t => (t + 1) % TRACKS.length); }}
         style={hit({ top: 50, left: 177, width: 38, height: 31 })} />
       <button aria-label={isFavorite ? 'Remove from playlist' : 'Save to playlist'} onClick={toggleFavorite}

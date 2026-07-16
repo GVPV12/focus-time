@@ -31,7 +31,7 @@ import moodHappyIcon  from '../../../assets/timer/mood_happy.png';
 import moodBadIcon    from '../../../assets/timer/mood_bad.png';
 import moodNeutralIcon from '../../../assets/timer/mood_neutral.png';
 import moodBoredIcon  from '../../../assets/timer/mood_bored.png';
-import timerGif       from '../../../assets/timer/timer_gif.png';
+import hourglassGif   from '../../../assets/timer/hourglass.gif';
 import checklistWindow from '../../../assets/timer/checklist_window.png';
 import heartIcon      from '../../../assets/mainview/heart_icon.png';
 import moodHeartIcon  from '../../../assets/mainview/icon_mood_heart.png';
@@ -853,9 +853,12 @@ Sent from FOCUS TIME.`;
         </div>
 
         {/* ── Timer readout ── */}
-        {/* The Figma asset is a photo-style image on a white plate; multiply drops the
-            white so it sits on the app background like the design does. */}
-        <img src={timerGif} alt="" style={{ position: 'absolute', top: px(108), left: px(1131), width: px(150), height: px(150), maxWidth: 'none', maxHeight: 'none', mixBlendMode: 'multiply' }} />
+        {/* Animated hourglass GIF (transparent — no white plate), so the timer visibly
+            "runs". The GIF animates natively; square 150×150 native aspect. */}
+        <img src={hourglassGif} alt="" style={{
+          position: 'absolute', top: px(108), left: px(1131), width: px(150), height: px(150),
+          maxWidth: 'none', maxHeight: 'none',
+        }} />
         <div style={{ position: 'absolute', top: px(163), left: px(1036), width: px(94), fontFamily: "'Fira Mono',monospace", fontSize: px(19), color: ink, fontVariantNumeric: 'tabular-nums', letterSpacing: px(1) }}>
           {fmt(displaySeconds)}
         </div>
