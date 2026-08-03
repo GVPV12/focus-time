@@ -42,6 +42,7 @@ import { avatarSrc } from '../../lib/avatar';
 import darkModeOn     from '../../../assets/mainview/darkmode_on.png';
 import darkModeOff    from '../../../assets/mainview/darkmode_off.png';
 import { MusicPlayer, NoHeartsPopup } from './MainViewScreen';
+import { getMusicState } from '../../lib/musicStore';
 import { ShareModal } from './OverallScoreScreen';
 import { downloadNode } from '../../lib/capture';
 import { moodBatteryClipPath, moodBatteryBars, MOOD_BATTERY_BARS, MOOD_BATTERY_DELTA } from '../../lib/moodBattery';
@@ -988,7 +989,8 @@ interface Props { pinboards: Pinboard[]; onBack: () => void; onSessionComplete: 
 
 export function TimerScreen({ pinboards: initialPinboards, onBack, onSessionComplete, onCreatePinboard }: Props) {
   const [fxMuted, setFxMuted]           = useState(false);
-  const [bgMuted, setBgMuted]           = useState(false);
+  // BG mute belongs to the shared player, so it survives a screen change too.
+  const [bgMuted, setBgMuted]           = useState(() => getMusicState().muted);
   const [darkMode, setDarkMode]         = useState(loadDarkMode);
   // Hearts / mood battery live in state so they can change mid-session and re-render.
   const [liveUser, setLiveUser]         = useState(() => loadUser());

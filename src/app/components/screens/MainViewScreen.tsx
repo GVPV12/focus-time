@@ -47,10 +47,17 @@ import { loadUser, saveUser, loadPinboards, exportAllData, importAllData, clearA
 import { getAllRecords } from '../../lib/scoring';
 import { moodBatteryClipPath, moodBatteryBars, MOOD_BATTERY_BARS } from '../../lib/moodBattery';
 import { avatarSrc } from '../../lib/avatar';
+import {
+  TRACKS, useMusic, getMusicState, togglePlay, stepTrack, selectTrack,
+  setVolume, setMuted, setShowPlaylist, toggleFavorite,
+} from '../../lib/musicStore';
 
 const CANVAS_W = 1440;
 const CANVAS_H = 1075;
-const ROOM_AREA       = { top: 59, left: 20,  width: 1231, height: 955 };
+// The room sits dead centre of the 1440-wide canvas: (1440 - 1231) / 2 = 104.5, which
+// nudges the scene to the right of where it used to sit (left: 20) and lines its middle
+// up with the middle of the screen.
+const ROOM_AREA       = { top: 59, left: 104.5, width: 1231, height: 955 };
 const BTN_CHANGE_ROOM = { top: 22, left: 452, width: 128, height: 40 };
 const BTN_MOODBOARDS  = { top: 22, left: 592, width: 121, height: 40 };
 const BTN_START_TIMER = { top: 20, left: 725, width: 134, height: 40 };
@@ -100,6 +107,23 @@ const PLACEHOLDER_ROOMS = [
 ];
 
 const ROOMS = FIGMA_ROOMS.length ? FIGMA_ROOMS : PLACEHOLDER_ROOMS;
+
+// Every room export was measured for where its artwork actually sits inside its own
+// PNG canvas — the transparent margins aren't symmetric on all of them, and
+// `object-fit: contain` centres the *canvas*, not the drawing. Most exports are
+// centred to within a pixel; the ones below weren't, so they get a nudge (in canvas
+// units) that puts all 13 rooms on exactly the same optical centre. `room_default`
+// is the big one: its art sat ~25px right of centre, and it's the room shown first.
+const ROOM_NUDGE: Record<string, { x?: number; y?: number }> = {
+  'Default Room': { x: -24.6, y: 2.3 },
+  'Room 3':       { x: -2.1,  y: 6.8 },
+  'Room 4':       {           y: 3.8 },
+  'Room 5':       { x: -8.5,  y: -4.3 },
+  'Room 7':       {           y: -3.8 },
+  'Room 8':       { x: 3,     y: -17.5 },
+  'Room 10':      {           y: -4.7 },
+  'Room 11':      {           y: -3.8 },
+};
 
 
 // ── Sound engine ──────────────────────────────────────────────────────────────
@@ -516,72 +540,30 @@ function HelpWindow({ scale, playFx, onOpenMetrics }: { scale: number; playFx: (
 // ── Music player — exact Figma backdrop ("Virtual.dream"), real playback via a
 //    hidden YouTube embed. Bottom bar = volume, banner below = current track,
 //    ⏮/⏭ change track, ♥ saves the track to a playlist opened via the ☰ icon
-//    (slide-in panel, matches the Figma "Group" expanded variant). ─────────────
-const TRACKS = [
-  { title: 'Focus Time Music', ytId: 'X4VbdwhkE10' },
-  { title: 'Vaporwave Chill',  ytId: 'tU2vmz-ibS8'  },
-  { title: 'Chill Synth FM',   ytId: '4xDzrJKXOOY'  },
-  { title: 'Rain Sounds 🌧',   ytId: 's4bQnkgrnR4'  },
-];
-const FAVORITES_KEY = 'focustime_favorite_tracks';
-function loadFavorites(): number[] {
-  try { return JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]'); } catch { return []; }
-}
-function saveFavorites(ids: number[]) {
-  try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(ids)); } catch {}
-}
+//    (slide-in panel, matches the Figma "Group" expanded variant).
+//
+//    Every screen's player is a view onto one shared player (see lib/musicStore):
+//    the embed lives outside React, so changing screens never interrupts the song
+//    and pause/resume on any screen picks the track up where it left off. ────────
 
 // Exported so the Timer In Progress screen can reuse the real player (Figma places
 // it at a different spot there, hence the optional position override). In the Timer
 // the player sits low on the screen, so the playlist opens *above* it instead of to
 // the side, where it would fall off the canvas.
 export function MusicPlayer({ scale, bgMuted, playFx, top = 813, left = 1164, playlistPlacement = 'right' }: { scale: number; bgMuted: boolean; playFx: (fn: (ctx: AudioContext) => void) => void; top?: number; left?: number; playlistPlacement?: 'right' | 'above' }) {
-  const [track, setTrack]         = useState(0);
-  const [playing, setPlaying]     = useState(false);
-  const [closed, setClosed]       = useState(false);
-  const [volume, setVolume]       = useState(70);
-  const [favorites, setFavorites] = useState<number[]>(() => loadFavorites());
-  const [showPlaylist, setShowPlaylist] = useState(false);
+  const { track, playing, volume, favorites, showPlaylist } = useMusic();
+  // Closing is the one bit of per-screen state: the X dismisses this screen's
+  // player (and stops the music), and the next screen brings it back.
+  const [closed, setClosed] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  const isMuted = bgMuted || volume === 0;
-  // enablejsapi lets us drive the embedded player over postMessage, so the volume
-  // bar can actually change the level (not just mute at 0). mute stays 0 in the URL
-  // and is controlled live via the API, so dragging the bar never reloads the video.
-  const ytSrc = `https://www.youtube.com/embed/${TRACKS[track].ytId}?autoplay=1&mute=0&controls=0&modestbranding=1&enablejsapi=1&playsinline=1`;
-
-  // Send a command to the YouTube IFrame Player API.
-  const postToPlayer = (func: string, args: (number | string)[] = []) => {
-    iframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify({ event: 'command', func, args }), '*',
-    );
-  };
-
-  // Apply the current volume + mute state to the live player. The player isn't ready
-  // the instant the iframe mounts, so on (re)load we also retry a few times.
-  useEffect(() => {
-    if (!playing) return;
-    const apply = () => {
-      postToPlayer('setVolume', [volume]);
-      if (isMuted) postToPlayer('mute'); else postToPlayer('unMute');
-    };
-    apply();
-    const timers = [200, 600, 1200].map(d => setTimeout(apply, d));
-    return () => timers.forEach(clearTimeout);
-  }, [playing, volume, isMuted, track]);
+  // The screen's BG toggle drives the shared player's mute.
+  useEffect(() => { setMuted(bgMuted); }, [bgMuted]);
 
   if (closed) return null;
 
   const isFavorite = favorites.includes(track);
-  const toggleFavorite = () => {
-    playFx(playSmallClick);
-    setFavorites(prev => {
-      const next = isFavorite ? prev.filter(t => t !== track) : [...prev, track];
-      saveFavorites(next);
-      return next;
-    });
-  };
+  const handleFavorite = () => { playFx(playSmallClick); toggleFavorite(); };
 
   const setVolumeFromEvent = (e: React.MouseEvent) => {
     const bar = barRef.current;
@@ -598,7 +580,6 @@ export function MusicPlayer({ scale, bgMuted, playFx, top = 813, left = 1164, pl
 
   return (
     <div style={{ position: 'absolute', top: top * scale, left: left * scale, width: 261 * scale, height: 191 * scale, zIndex: 20 }}>
-      {playing && <iframe key={track} ref={iframeRef} src={ytSrc} style={{ width: 0, height: 0, position: 'absolute', opacity: 0, pointerEvents: 'none' }} allow="autoplay" title="music" />}
       <img src={musicPlayerFull} alt="Music player" style={{ width: '100%', height: '100%', maxWidth: 'none', maxHeight: 'none', display: 'block' }} />
 
       {/* Cover the backdrop's own baked (static) volume bar so only the live one shows */}
@@ -626,9 +607,9 @@ export function MusicPlayer({ scale, bgMuted, playFx, top = 813, left = 1164, pl
         {isFavorite && <span style={{ fontSize: 11 * scale }}>❤️</span>}
       </div>
 
-      <button aria-label="Previous track" onClick={() => { playFx(playSmallClick); setTrack(t => (t - 1 + TRACKS.length) % TRACKS.length); }}
+      <button aria-label="Previous track" onClick={() => { playFx(playSmallClick); stepTrack(-1); }}
         style={hit({ top: 50, left: 90, width: 38, height: 31 })} />
-      <button aria-label={playing ? 'Pause' : 'Play'} onClick={() => { playFx(playSmallClick); setPlaying(p => !p); }}
+      <button aria-label={playing ? 'Pause' : 'Play'} onClick={() => { playFx(playSmallClick); togglePlay(); }}
         style={hit({ top: 44, left: 132, width: 41, height: 42 })}>
         {/* Live play/pause glyph — the Figma component swaps the play triangle for a pause
             bar when the track is playing. Painted as a flat orange disc (matching the baked
@@ -653,13 +634,13 @@ export function MusicPlayer({ scale, bgMuted, playFx, top = 813, left = 1164, pl
           )}
         </span>
       </button>
-      <button aria-label="Next track" onClick={() => { playFx(playSmallClick); setTrack(t => (t + 1) % TRACKS.length); }}
+      <button aria-label="Next track" onClick={() => { playFx(playSmallClick); stepTrack(1); }}
         style={hit({ top: 50, left: 177, width: 38, height: 31 })} />
-      <button aria-label={isFavorite ? 'Remove from playlist' : 'Save to playlist'} onClick={toggleFavorite}
+      <button aria-label={isFavorite ? 'Remove from playlist' : 'Save to playlist'} onClick={handleFavorite}
         style={hit({ top: 58, left: 227, width: 20, height: 17 })} />
-      <button aria-label="Toggle playlist" onClick={() => { playFx(playSmallClick); setShowPlaylist(v => !v); }}
+      <button aria-label="Toggle playlist" onClick={() => { playFx(playSmallClick); setShowPlaylist(!showPlaylist); }}
         style={hit({ top: 9, left: 215, width: 13, height: 11 })} />
-      <button aria-label="Close music player" onClick={() => { playFx(playClose); setClosed(true); }}
+      <button aria-label="Close music player" onClick={() => { playFx(playClose); if (playing) togglePlay(); setClosed(true); }}
         style={hit({ top: 8, left: 233, width: 20, height: 20 })} />
 
       {/* Playlist. In the Main View it slides in to the right of the player, at the
@@ -693,7 +674,7 @@ export function MusicPlayer({ scale, bgMuted, playFx, top = 813, left = 1164, pl
               <div style={{ ...fira(8.5 * scale), color: '#999', padding: 6 * scale }}>No saved tracks yet — tap the heart while a song plays.</div>
             )}
             {favorites.map(id => (
-              <button key={id} onClick={() => { playFx(playSmallClick); setTrack(id); }}
+              <button key={id} onClick={() => { playFx(playSmallClick); selectTrack(id); }}
                 style={{ background: 'transparent', border: 'none', borderBottom: `1px solid #e4caff`, padding: `${4 * scale}px ${6 * scale}px`, cursor: 'pointer', textAlign: 'left' }}>
                 <span style={{ ...fira(8.5 * scale), color: id === track ? '#ff00ff' : '#1c1c1c' }}>{id === track ? '▶ ' : ''}{TRACKS[id].title}</span>
               </button>
@@ -725,7 +706,7 @@ export function MusicPlayer({ scale, bgMuted, playFx, top = 813, left = 1164, pl
               <div style={{ ...fira(9 * scale), color: '#999', padding: 6 * scale }}>No saved tracks yet — tap the heart while a song plays.</div>
             )}
             {favorites.map(id => (
-              <button key={id} onClick={() => { playFx(playSmallClick); setTrack(id); }}
+              <button key={id} onClick={() => { playFx(playSmallClick); selectTrack(id); }}
                 style={{ background: 'transparent', border: 'none', borderBottom: `1px solid #e4caff`, padding: `${5 * scale}px ${6 * scale}px`, cursor: 'pointer', textAlign: 'left' }}>
                 <span style={{ ...fira(9.5 * scale), color: id === track ? '#ff00ff' : '#1c1c1c' }}>
                   {id === track ? '▶ ' : ''}{TRACKS[id].title}
@@ -859,7 +840,8 @@ export function MainViewScreen({ onCreatePinboard, onStartTimer, onRecords, hasP
   const [roomVisible, setRoomVisible] = useState(false);
   const [roomLoading, setRoomLoading] = useState(false);
   const [fxMuted, setFxMuted]         = useState(false);
-  const [bgMuted, setBgMuted]         = useState(false);
+  // BG mute belongs to the shared player, so it survives a screen change too.
+  const [bgMuted, setBgMuted]         = useState(() => getMusicState().muted);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [showMetrics, setShowMetrics] = useState(false);
   const [user]         = useState(() => loadUser());
@@ -869,6 +851,7 @@ export function MainViewScreen({ onCreatePinboard, onStartTimer, onRecords, hasP
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const room        = ROOMS[roomIdx];
+  const roomNudge   = ROOM_NUDGE[room.name] ?? {};
 
   const getCtx = useCallback((): AudioContext | null => {
     if (!audioCtxRef.current) audioCtxRef.current = createAudioCtx();
@@ -925,7 +908,10 @@ export function MainViewScreen({ onCreatePinboard, onStartTimer, onRecords, hasP
 
         {/* Room scene */}
         <div style={{ position: 'absolute', top: ROOM_AREA.top * scale, left: ROOM_AREA.left * scale, width: ROOM_AREA.width * scale, height: ROOM_AREA.height * scale, zIndex: 5, overflow: 'hidden', opacity: roomVisible ? 1 : 0, transition: 'opacity 0.35s ease-in-out, background 0.3s', background: darkMode ? '#2a2a3e' : '#f7efe3' }}>
-          <img key={room.name} src={room.svg} alt={room.name} style={{ width: '100%', height: '100%', maxWidth: 'none', maxHeight: 'none', objectFit: 'contain' }}
+          <img key={room.name} src={room.svg} alt={room.name} style={{
+            width: '100%', height: '100%', maxWidth: 'none', maxHeight: 'none', objectFit: 'contain',
+            transform: `translate(${(roomNudge.x ?? 0) * scale}px, ${(roomNudge.y ?? 0) * scale}px)`,
+          }}
             onLoad={() => { setRoomLoading(false); setRoomVisible(true); }} />
         </div>
         {roomLoading && (
