@@ -4,19 +4,21 @@
 
 ### A focused productivity workspace for better work sessions and task management.
 
-[**Live Demo →**](https://focustimeisnow.netlify.app/)
+A modern, gamified productivity web application designed to help you organize tasks, structure focused work sessions, and build a more intentional workflow.
 
 <br>
 
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react\&logoColor=white)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript\&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite\&logoColor=white)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss\&logoColor=white)](https://tailwindcss.com/)
-[![License](https://img.shields.io/badge/License-PolyForm_Noncommercial-blue.svg)](./LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Focus%20Time-7C3AED?style=for-the-badge\&logo=netlify\&logoColor=white)](https://focustimeisnow.netlify.app/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square\&logo=typescript\&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square\&logo=react\&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-7.x-646CFF?style=flat-square\&logo=vite\&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.x-06B6D4?style=flat-square\&logo=tailwindcss\&logoColor=white)](https://tailwindcss.com/)
+[![pnpm](https://img.shields.io/badge/pnpm-10.x-F69220?style=flat-square\&logo=pnpm\&logoColor=white)](https://pnpm.io/)
+[![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial-7C3AED?style=flat-square)](./LICENSE)
 
 <br>
 
-<img src="./public/preview.png" alt="FOCUS TIME application preview" width="100%">
+**[Live Demo →](https://focustimeisnow.netlify.app/)**
 
 </div>
 
@@ -24,80 +26,86 @@
 
 ## Overview
 
-FOCUS TIME is a modern productivity workspace designed to help users organize tasks, structure focused work sessions, and maintain a distraction-free workflow.
+**FOCUS TIME** is a modern productivity workspace centered around focused work sessions and task management.
 
-The project combines a minimal interface with interactive components, responsive layouts, and purposeful motion to create a focused environment for everyday productivity.
+The application combines a clean, distraction-conscious interface with interactive components, responsive layouts, gamified elements, and purposeful motion to create a more engaging way to organize work and maintain focus.
 
-Built with React, TypeScript, Vite, and Tailwind CSS, the project follows a component-driven architecture with an emphasis on reusable UI, responsive design, and maintainable frontend development.
+The project was designed in **Figma** and translated into a responsive React application using a component-driven architecture.
+
+---
 
 ## Features
 
-* Focus-oriented productivity workspace
-* Task and activity management
-* Interactive UI components
-* Responsive layouts
-* Motion-based interactions and transitions
-* Reusable component architecture
-* Accessible UI primitives
-* Visual feedback for user interactions
-* Client-side application architecture
-* Production-ready Vite build
-* Netlify deployment configuration
+* **Focus-oriented workspace** — Designed around intentional, distraction-free work sessions.
+* **Task management** — Organize activities and keep track of what needs to be done.
+* **Focused work sessions** — Structure your time around dedicated periods of focused work.
+* **Gamified experience** — Productivity features are presented through an engaging, interactive interface.
+* **Motion and interactions** — Purposeful animations and transitions provide visual feedback without overwhelming the experience.
+* **Responsive design** — Adapted for different screen sizes and modern devices.
+* **Reusable components** — Built with a modular component architecture for easier maintenance and extension.
+* **Accessible UI primitives** — Uses accessible component foundations where appropriate.
+* **Data visualization** — Charts and visual feedback support productivity-related information.
+* **Drag and drop interactions** — Interactive task organization using React DnD.
+* **Production-ready build** — Optimized Vite production workflow.
+* **Netlify deployment** — Includes deployment configuration through `netlify.toml`.
+
+---
+
+## Live Demo
+
+Experience the application:
+
+**[focustimeisnow.netlify.app](https://focustimeisnow.netlify.app/)**
+
+---
+
+## Design
+
+FOCUS TIME was originally designed in **Figma** before being implemented as a responsive frontend application.
+
+The visual direction focuses on:
+
+* Clear visual hierarchy
+* Focused task presentation
+* Minimal visual distraction
+* Consistent spacing and typography
+* Responsive behavior
+* Purposeful motion
+* Interactive feedback
+* Reusable interface patterns
+* Gamified productivity
+
+### Design Principles
+
+The interface is intentionally designed to keep the user's attention on the current task rather than introducing unnecessary visual noise.
+
+Animations and interactive elements are used primarily to communicate state, reinforce actions, and make the experience feel responsive.
+
+### Figma Design
+
+**[View the Figma Design](https://www.figma.com/)**
+
+---
 
 ## Tech Stack
 
-| Category        | Technologies                        |
-| --------------- | ----------------------------------- |
-| Framework       | React                               |
-| Language        | TypeScript                          |
-| Build Tool      | Vite                                |
-| Styling         | Tailwind CSS                        |
-| UI              | Material UI, Radix UI, Lucide React |
-| Animation       | Motion, Lottie / dotLottie          |
-| Routing         | React Router                        |
-| Forms           | React Hook Form                     |
-| Charts          | Recharts                            |
-| Drag & Drop     | React DnD                           |
-| Package Manager | pnpm                                |
-| Deployment      | Netlify                             |
+| Category        | Technology                 |
+| --------------- | -------------------------- |
+| Framework       | React                      |
+| Language        | TypeScript                 |
+| Build Tool      | Vite                       |
+| Styling         | Tailwind CSS               |
+| UI Components   | Material UI, Radix UI      |
+| Icons           | Lucide React               |
+| Animation       | Motion, Lottie / dotLottie |
+| Routing         | React Router               |
+| Forms           | React Hook Form            |
+| Charts          | Recharts                   |
+| Drag and Drop   | React DnD                  |
+| Package Manager | pnpm                       |
+| Deployment      | Netlify                    |
 
-## Getting Started
-
-### Prerequisites
-
-* Node.js
-* pnpm
-
-### Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/GVPV12/focus-time.git
-cd focus-time
-```
-
-Install dependencies:
-
-```bash
-pnpm install
-```
-
-Start the development server:
-
-```bash
-pnpm dev
-```
-
-The application will be available at the local development URL provided by Vite.
-
-### Production Build
-
-To create a production build:
-
-```bash
-pnpm build
-```
+---
 
 ## Project Structure
 
@@ -124,48 +132,83 @@ focus-time/
 └── vite.config.ts
 ```
 
-## Design
+---
 
-FOCUS TIME was originally designed in Figma and translated into a responsive React application.
+## Getting Started
 
-The design direction focuses on:
+### Prerequisites
 
-* Clear visual hierarchy
-* Focused task presentation
-* Consistent spacing and typography
-* Responsive behavior
-* Purposeful motion
-* Minimal visual distraction
-* Reusable interface patterns
+Make sure you have the following installed:
 
-[View the Figma Design →](https://www.figma.com/design/O6QCuOQuM0TBKVwOAE8oTf/FOCUS-TIME)
+* [Node.js](https://nodejs.org/)
+* [pnpm](https://pnpm.io/)
 
-## Deployment
+### Clone the Repository
 
-The application is deployed with Netlify.
+```bash
+git clone https://github.com/GVPV12/focus-time.git
+cd focus-time
+```
 
-[**View the live application →**](https://focustimeisnow.netlify.app/)
+### Install Dependencies
 
-Deployment configuration is included in `netlify.toml`.
+```bash
+pnpm install
+```
+
+### Start the Development Server
+
+```bash
+pnpm dev
+```
+
+Vite will provide the local development URL in your terminal.
+
+### Create a Production Build
+
+```bash
+pnpm build
+```
+
+---
+
+## Development Workflow
+
+A typical development workflow looks like:
+
+```bash
+# Install dependencies
+pnpm install
+
+# Start development server
+pnpm dev
+
+# Create production build
+pnpm build
+```
+
+Before submitting a contribution, make sure the project builds successfully and that your changes have been tested locally.
+
+---
 
 ## Contributing
 
-FOCUS TIME is publicly available for learning, experimentation, improvement, and community contributions.
+FOCUS TIME is open to **non-commercial collaboration, experimentation, learning, and improvement**.
 
-Contributions are welcome.
+Contributions are welcome if they respect the project's license and attribution requirements.
 
-If you would like to improve the project:
+### Contribution Workflow
 
 1. Fork the repository.
-2. Create a dedicated branch for your changes.
+2. Create a dedicated branch.
 3. Make your changes.
 4. Test the application locally.
-5. Make sure the production build succeeds.
-6. Submit a pull request with a clear description of your changes.
+5. Verify that the production build succeeds.
+6. Commit your changes with a clear message.
+7. Push your branch.
+8. Open a pull request describing your changes.
 
-For larger changes or new features, opening an issue first is recommended so the proposed change can be discussed before implementation.
-
-### Development Branch
+### Create a Branch
 
 ```bash
 git checkout -b feature/your-feature
@@ -186,30 +229,72 @@ git push origin feature/your-feature
 
 Then open a pull request on GitHub.
 
+### Feature Proposals
+
+For larger changes, new functionality, or architectural modifications, opening an issue before implementing the feature is recommended.
+
+This helps discuss the proposed change and avoid duplicated work.
+
+---
+
 ## License
 
 FOCUS TIME is licensed under the **PolyForm Noncommercial License 1.0.0**.
 
-You are allowed to access, study, clone, fork, modify, and contribute to the project for noncommercial purposes.
+You are permitted to:
 
-Commercial use, including using the project or derivative versions as part of a commercial product or service, is not permitted without separate permission from the copyright holder.
+* Access the source code
+* Study the implementation
+* Clone the repository
+* Fork the project
+* Modify the project
+* Create derivative works
+* Submit improvements and contributions
 
-See [`LICENSE`](./LICENSE) for the complete terms.
+These permissions are intended for **non-commercial purposes**.
+
+### Commercial Use
+
+Commercial use of the project or derivative works is **not permitted without separate permission from the copyright holder**.
+
+This includes using the project, modified versions, or derivative versions as part of a commercial product, service, SaaS, paid application, or other commercial offering.
+
+See [`LICENSE`](./LICENSE) for the complete license terms.
+
+---
 
 ## Attributions
 
-Third-party assets and resources used by the project are documented in [`ATTRIBUTIONS.md`](./ATTRIBUTIONS.md).
+Third-party assets, libraries, and resources used by the project are documented in:
+
+[`ATTRIBUTIONS.md`](./ATTRIBUTIONS.md)
 
 Please review the attribution requirements before redistributing modified versions of the project.
+
+---
 
 ## Author
 
 <div align="center">
 
-**Grecia Valentina Valero**
+### Grecia Valentina Valero
 
-Web Designer & Frontend Developer
+**Web Designer & Frontend Developer**
 
-[Portfolio](https://greciavdev.netlify.app/) · [GitHub](https://github.com/GVPV12) · [LinkedIn](https://www.linkedin.com/in/grecia-valentina-valero/)
+Building thoughtful digital experiences through design, frontend development, and interactive interfaces.
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-greciavdev.netlify.app-7C3AED?style=flat-square\&logo=googlechrome\&logoColor=white)](https://greciavdev.netlify.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-GVPV12-181717?style=flat-square\&logo=github\&logoColor=white)](https://github.com/GVPV12)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Grecia%20Valentina%20Valero-0A66C2?style=flat-square\&logo=linkedin\&logoColor=white)](https://www.linkedin.com/in/grecia-valentina-valero/)
+
+</div>
+
+---
+
+<div align="center">
+
+**Focus less on distractions. Spend more time doing what matters.**
+
+**[Try FOCUS TIME →](https://focustimeisnow.netlify.app/)**
 
 </div>
