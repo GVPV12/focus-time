@@ -1,70 +1,103 @@
+<div align="center">
+
 # FOCUS TIME
 
-A focused productivity workspace designed to help users structure their work sessions, manage tasks, and maintain a distraction-free workflow.
+### A focused productivity workspace for better work sessions and task management.
 
-**Live Demo:** [focustimeisnow.netlify.app](https://focustimeisnow.netlify.app/)
+[**Live Demo →**](https://focustimeisnow.netlify.app/)
+
+<br>
+
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react\&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript\&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite\&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss\&logoColor=white)](https://tailwindcss.com/)
+[![License](https://img.shields.io/badge/License-PolyForm_Noncommercial-blue.svg)](./LICENSE)
+
+<br>
+
+<img src="./public/preview.png" alt="FOCUS TIME application preview" width="100%">
+
+</div>
+
+---
 
 ## Overview
 
-FOCUS TIME is a modern productivity web application centered around focused work sessions and task management.
+FOCUS TIME is a modern productivity workspace designed to help users organize tasks, structure focused work sessions, and maintain a distraction-free workflow.
 
-The project combines a minimal interface with interactive productivity features to create a workspace where users can organize what they need to accomplish while keeping the experience clear and distraction-free.
+The project combines a minimal interface with interactive components, responsive layouts, and purposeful motion to create a focused environment for everyday productivity.
 
-The interface was designed with an emphasis on visual hierarchy, usability, responsive behavior, and a cohesive interaction system.
+Built with React, TypeScript, Vite, and Tailwind CSS, the project follows a component-driven architecture with an emphasis on reusable UI, responsive design, and maintainable frontend development.
 
 ## Features
 
 * Focus-oriented productivity workspace
 * Task and activity management
-* Interactive user interface
-* Responsive layout across screen sizes
+* Interactive UI components
+* Responsive layouts
 * Motion-based interactions and transitions
-* Reusable UI components
-* Accessible interface primitives
-* Modern component-driven architecture
-* Client-side application with no backend dependency
-* Optimized production build with Vite
+* Reusable component architecture
+* Accessible UI primitives
+* Visual feedback for user interactions
+* Client-side application architecture
+* Production-ready Vite build
+* Netlify deployment configuration
 
 ## Tech Stack
 
-### Core
+| Category        | Technologies                        |
+| --------------- | ----------------------------------- |
+| Framework       | React                               |
+| Language        | TypeScript                          |
+| Build Tool      | Vite                                |
+| Styling         | Tailwind CSS                        |
+| UI              | Material UI, Radix UI, Lucide React |
+| Animation       | Motion, Lottie / dotLottie          |
+| Routing         | React Router                        |
+| Forms           | React Hook Form                     |
+| Charts          | Recharts                            |
+| Drag & Drop     | React DnD                           |
+| Package Manager | pnpm                                |
+| Deployment      | Netlify                             |
 
-* React
-* TypeScript
-* Vite
-* Tailwind CSS
+## Getting Started
 
-### UI & Components
+### Prerequisites
 
-* Material UI
-* Radix UI
-* Lucide React
-* Class Variance Authority
-* Tailwind Merge
-
-### Animation & Interaction
-
-* Motion
-* Lottie / dotLottie
-* Canvas Confetti
-
-### Supporting Libraries
-
-* React Router
-* React Hook Form
-* date-fns
-* Recharts
-* React DnD
-* Sonner
-* html2canvas
-* html-to-image
-
-### Tooling
-
+* Node.js
 * pnpm
-* Vite
-* PostCSS
-* Tailwind CSS Vite plugin
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/GVPV12/focus-time.git
+cd focus-time
+```
+
+Install dependencies:
+
+```bash
+pnpm install
+```
+
+Start the development server:
+
+```bash
+pnpm dev
+```
+
+The application will be available at the local development URL provided by Vite.
+
+### Production Build
+
+To create a production build:
+
+```bash
+pnpm build
+```
 
 ## Project Structure
 
@@ -81,10 +114,8 @@ focus-time/
 │   ├── imports/
 │   ├── styles/
 │   └── main.tsx
-├── .gitignore
 ├── ATTRIBUTIONS.md
-├── default_shadcn_theme.css
-├── index.html
+├── LICENSE
 ├── netlify.toml
 ├── package.json
 ├── pnpm-lock.yaml
@@ -93,107 +124,92 @@ focus-time/
 └── vite.config.ts
 ```
 
-## Getting Started
+## Design
 
-### Prerequisites
+FOCUS TIME was originally designed in Figma and translated into a responsive React application.
 
-Make sure you have the following installed:
+The design direction focuses on:
 
-* Node.js
-* pnpm
-
-### Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/GVPV12/focus-time.git
-```
-
-Navigate to the project directory:
-
-```bash
-cd focus-time
-```
-
-Install dependencies:
-
-```bash
-pnpm install
-```
-
-Start the development server:
-
-```bash
-pnpm dev
-```
-
-The application will be available at the local URL provided by Vite.
-
-## Available Scripts
-
-| Command      | Description                        |
-| ------------ | ---------------------------------- |
-| `pnpm dev`   | Starts the Vite development server |
-| `pnpm build` | Creates the production build       |
-
-## Design & Development
-
-FOCUS TIME was developed with a component-based approach, separating application logic, reusable UI components, assets, and styling into dedicated areas of the project.
-
-The visual system prioritizes:
-
-* Clear information hierarchy
+* Clear visual hierarchy
 * Focused task presentation
 * Consistent spacing and typography
-* Responsive layouts
-* Reusable interface patterns
-* Purposeful motion and feedback
+* Responsive behavior
+* Purposeful motion
 * Minimal visual distraction
+* Reusable interface patterns
 
-The project also uses a combination of Material UI, Radix UI, and custom styling to create a flexible component system while maintaining a consistent visual language.
+[View the Figma Design →](https://www.figma.com/design/O6QCuOQuM0TBKVwOAE8oTf/FOCUS-TIME)
 
 ## Deployment
 
-The production version is deployed with Netlify.
+The application is deployed with Netlify.
 
-**Production:** https://focustimeisnow.netlify.app/
+[**View the live application →**](https://focustimeisnow.netlify.app/)
 
-The repository includes a `netlify.toml` configuration for deployment settings.
+Deployment configuration is included in `netlify.toml`.
 
-## Design Source
+## Contributing
 
-The original interface concept was created in Figma.
+FOCUS TIME is publicly available for learning, experimentation, improvement, and community contributions.
 
-**Figma Design:** [FOCUS TIME](https://www.figma.com/design/O6QCuOQuM0TBKVwOAE8oTf/FOCUS-TIME)
+Contributions are welcome.
+
+If you would like to improve the project:
+
+1. Fork the repository.
+2. Create a dedicated branch for your changes.
+3. Make your changes.
+4. Test the application locally.
+5. Make sure the production build succeeds.
+6. Submit a pull request with a clear description of your changes.
+
+For larger changes or new features, opening an issue first is recommended so the proposed change can be discussed before implementation.
+
+### Development Branch
+
+```bash
+git checkout -b feature/your-feature
+```
+
+### Commit Your Changes
+
+```bash
+git add .
+git commit -m "feat: describe your change"
+```
+
+### Push Your Branch
+
+```bash
+git push origin feature/your-feature
+```
+
+Then open a pull request on GitHub.
+
+## License
+
+FOCUS TIME is licensed under the **PolyForm Noncommercial License 1.0.0**.
+
+You are allowed to access, study, clone, fork, modify, and contribute to the project for noncommercial purposes.
+
+Commercial use, including using the project or derivative versions as part of a commercial product or service, is not permitted without separate permission from the copyright holder.
+
+See [`LICENSE`](./LICENSE) for the complete terms.
 
 ## Attributions
 
 Third-party assets and resources used by the project are documented in [`ATTRIBUTIONS.md`](./ATTRIBUTIONS.md).
 
-## Future Improvements
-
-Potential areas for future development include:
-
-* Persistent user data
-* User accounts and authentication
-* Cloud synchronization
-* Productivity statistics and analytics
-* Custom focus-session configurations
-* Additional task organization features
-* Progressive Web App support
-* Improved accessibility coverage
-
-## License
-
-This project is intended as a personal development and design project.
-
-Refer to the repository for the applicable licensing and attribution information.
+Please review the attribution requirements before redistributing modified versions of the project.
 
 ## Author
+
+<div align="center">
 
 **Grecia Valentina Valero**
 
 Web Designer & Frontend Developer
 
-[GitHub](https://github.com/GVPV12) · [Portfolio](https://greciavdev.netlify.app/)
+[Portfolio](https://greciavdev.netlify.app/) · [GitHub](https://github.com/GVPV12) · [LinkedIn](https://www.linkedin.com/in/grecia-valentina-valero/)
+
+</div>
