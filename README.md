@@ -9,12 +9,12 @@ A modern, gamified productivity web application designed to help you organize ta
 <br>
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Focus%20Time-7C3AED?style=for-the-badge\&logo=netlify\&logoColor=white)](https://focustimeisnow.netlify.app/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square\&logo=typescript\&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square\&logo=react\&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square\&logo=typescript\&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-7.x-646CFF?style=flat-square\&logo=vite\&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.x-06B6D4?style=flat-square\&logo=tailwindcss\&logoColor=white)](https://tailwindcss.com/)
 [![pnpm](https://img.shields.io/badge/pnpm-10.x-F69220?style=flat-square\&logo=pnpm\&logoColor=white)](https://pnpm.io/)
-[![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial-7C3AED?style=flat-square)](./LICENSE)
+[![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial-7C3AED?style=flat-square)](./licence)
 
 <br>
 
@@ -30,7 +30,7 @@ A modern, gamified productivity web application designed to help you organize ta
 
 The application combines a clean, distraction-conscious interface with interactive components, responsive layouts, gamified elements, and purposeful motion to create a more engaging way to organize work and maintain focus.
 
-The project was designed in **Figma** and translated into a responsive React application using a component-driven architecture.
+The project was designed in **Figma** and translated into a responsive React application using a component-driven architecture with an emphasis on reusable UI, responsive design, and maintainable frontend development.
 
 ---
 
@@ -39,14 +39,15 @@ The project was designed in **Figma** and translated into a responsive React app
 * **Focus-oriented workspace** — Designed around intentional, distraction-free work sessions.
 * **Task management** — Organize activities and keep track of what needs to be done.
 * **Focused work sessions** — Structure your time around dedicated periods of focused work.
-* **Gamified experience** — Productivity features are presented through an engaging, interactive interface.
+* **Gamified experience** — Productivity features are presented through an engaging and interactive interface.
 * **Motion and interactions** — Purposeful animations and transitions provide visual feedback without overwhelming the experience.
 * **Responsive design** — Adapted for different screen sizes and modern devices.
 * **Reusable components** — Built with a modular component architecture for easier maintenance and extension.
 * **Accessible UI primitives** — Uses accessible component foundations where appropriate.
 * **Data visualization** — Charts and visual feedback support productivity-related information.
 * **Drag and drop interactions** — Interactive task organization using React DnD.
-* **Production-ready build** — Optimized Vite production workflow.
+* **Client-side application architecture** — Designed as a modern frontend application.
+* **Production-ready build** — Uses Vite for an optimized production workflow.
 * **Netlify deployment** — Includes deployment configuration through `netlify.toml`.
 
 ---
@@ -61,9 +62,11 @@ Experience the application:
 
 ## Design
 
-FOCUS TIME was originally designed in **Figma** before being implemented as a responsive frontend application.
+FOCUS TIME was originally designed in **Figma** before being translated into a responsive React application.
 
-The visual direction focuses on:
+The design direction focuses on creating a productivity environment that feels structured without becoming visually overwhelming.
+
+### Design Principles
 
 * Clear visual hierarchy
 * Focused task presentation
@@ -75,15 +78,13 @@ The visual direction focuses on:
 * Reusable interface patterns
 * Gamified productivity
 
-### Design Principles
-
 The interface is intentionally designed to keep the user's attention on the current task rather than introducing unnecessary visual noise.
 
 Animations and interactive elements are used primarily to communicate state, reinforce actions, and make the experience feel responsive.
 
 ### Figma Design
 
-**[View the Figma Design](https://www.figma.com/)**
+**[View the Figma Design →](https://www.figma.com/)**
 
 ---
 
@@ -123,7 +124,11 @@ focus-time/
 │   ├── styles/
 │   └── main.tsx
 ├── ATTRIBUTIONS.md
-├── LICENSE
+├── PROMPT_CLAUDE_CODE_FOCUS_TIME.md
+├── README.md
+├── default_shadcn_theme.css
+├── index.html
+├── licence
 ├── netlify.toml
 ├── package.json
 ├── pnpm-lock.yaml
@@ -193,17 +198,17 @@ Before submitting a contribution, make sure the project builds successfully and 
 
 ## Contributing
 
-FOCUS TIME is open to **non-commercial collaboration, experimentation, learning, and improvement**.
+FOCUS TIME is publicly available for **non-commercial collaboration, experimentation, learning, and improvement**.
 
-Contributions are welcome if they respect the project's license and attribution requirements.
+Contributions are welcome as long as they respect the project's license and attribution requirements.
 
 ### Contribution Workflow
 
 1. Fork the repository.
-2. Create a dedicated branch.
+2. Create a dedicated branch for your changes.
 3. Make your changes.
 4. Test the application locally.
-5. Verify that the production build succeeds.
+5. Make sure the production build succeeds.
 6. Commit your changes with a clear message.
 7. Push your branch.
 8. Open a pull request describing your changes.
@@ -257,9 +262,18 @@ These permissions are intended for **non-commercial purposes**.
 
 Commercial use of the project or derivative works is **not permitted without separate permission from the copyright holder**.
 
-This includes using the project, modified versions, or derivative versions as part of a commercial product, service, SaaS, paid application, or other commercial offering.
+This includes using the project, modified versions, or derivative versions as part of:
 
-See [`LICENSE`](./LICENSE) for the complete license terms.
+* A commercial product
+* A paid application
+* A SaaS product
+* A commercial service
+* A product offered for sale
+* Any other commercial offering
+
+For commercial licensing or permission, please contact the copyright holder.
+
+See [`licence`](./licence) for the complete license terms.
 
 ---
 
@@ -283,7 +297,8 @@ Please review the attribution requirements before redistributing modified versio
 
 Building thoughtful digital experiences through design, frontend development, and interactive interfaces.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-greciavdev.netlify.app-7C3AED?style=flat-square\&logo=googlechrome\&logoColor=white)](https://greciavdev.netlify.app/)
+[![Website](https://img.shields.io/badge/Website-grevaleart.com-7C3AED?style=flat-square\&logo=googlechrome\&logoColor=white)](https://grevaleart.com/)
+[![Contra](https://img.shields.io/badge/Contra-Grecia%20Valentina-181717?style=flat-square\&logo=contra\&logoColor=white)](https://contra.com/greciavalentina_/work?r=greciavalentina_)
 [![GitHub](https://img.shields.io/badge/GitHub-GVPV12-181717?style=flat-square\&logo=github\&logoColor=white)](https://github.com/GVPV12)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Grecia%20Valentina%20Valero-0A66C2?style=flat-square\&logo=linkedin\&logoColor=white)](https://www.linkedin.com/in/grecia-valentina-valero/)
 
